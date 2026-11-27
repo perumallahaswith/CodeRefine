@@ -1,55 +1,66 @@
 # CodeRefine
 
-A Python-based code analysis and refinement tool designed to improve code quality, consistency, and maintainability through intelligent static analysis and automated suggestions.
+An AI-assisted code review and learning workspace built with Python, Streamlit, SQLite, and the Groq API. CodeRefine provides a single interface for exploring code quality, suggested rewrites, explanations, programming challenges, and review history.
 
-## Overview
+> This is a personal project and learning prototype. AI-generated reviews, security findings, complexity estimates, and rewritten code may be incorrect; verify them before use.
 
-CodeRefine analyzes your codebase to identify potential improvements, code smells, performance issues, and best practice violations. It provides actionable insights and automated refactoring suggestions to help maintain clean, efficient, and readable code.
+## What you can explore
 
-## Features
+- **Code review and rewriting:** request AI-generated feedback on code quality, potential bugs, security, and performance, then explore suggested rewrites.
+- **Explain and translate:** request explanations or translate code between supported languages.
+- **Practice:** generate programming challenges, receive AI feedback, and use an interview-style question flow.
+- **Review history and snippets:** keep review results, saved snippets, and basic usage statistics in a local SQLite database.
+- **Personalize the workspace:** choose a theme and accent color.
 
-- **Code Quality Analysis**: Comprehensive static code analysis
-- **Best Practice Detection**: Identify violations of coding standards
-- **Performance Analysis**: Detect performance bottlenecks
-- **Automated Suggestions**: Get actionable refactoring recommendations
-- **Code Metrics**: Detailed metrics on code complexity and maintainability
-- **Integration Ready**: Easy integration with CI/CD pipelines
+The AI features use Groq and require an API key. Code and context submitted to those features are sent to Groq for processing, so avoid submitting credentials, confidential source code, or sensitive data. Some model features may depend on provider availability and model access.
 
-## Technology Stack
+## How it fits together
 
-- **Language**: Python
-- **Analysis Engine**: AST-based code inspection
-- **Report Generation**: Detailed analysis reports
-
-## Quick Start
-
-```bash
-# Clone the repository
-git clone https://github.com/perumallahaswith/CodeRefine.git
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run analysis on your code
-python codrefine.py <target-directory>
+```text
+Streamlit UI (app.py)
+   ├── AI requests → Groq API (ai_engine.py)
+   └── Users, history and snippets → local SQLite (database.py)
 ```
 
-## Use Cases
+## Run locally
 
-- Pre-commit code quality checks
-- CI/CD pipeline integration
-- Code review assistance
-- Team code standard enforcement
-- Legacy code modernization
+Requirements: Python 3 and a Groq API key for AI features.
 
-## Contributing
+```bash
+git clone https://github.com/perumallahaswith/CodeRefine.git
+cd CodeRefine
+python -m venv .venv
+```
 
-We welcome contributions! Please feel free to submit issues and pull requests.
+Activate the environment (`.venv\Scripts\Activate.ps1` in Windows PowerShell, or `source .venv/bin/activate` on macOS/Linux), then install dependencies:
 
-## License
+```bash
+python -m pip install streamlit groq python-dotenv pandas
+```
 
-This project is open source and available under the MIT License.
+Set `GROQ_API_KEY` in your environment, or create a local `.env` file containing `GROQ_API_KEY=your_key_here`. Never commit the real key. Then start the application:
 
----
+```bash
+python -m streamlit run app.py
+```
 
-For more details, visit the [project repository](https://github.com/perumallahaswith/CodeRefine)
+The app creates `coderefine.db` beside the source files. Keep that database private: it can contain account details, submitted code, snippets, and review history.
+
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| `app.py` | Streamlit interface and application flow |
+| `ai_engine.py` | Groq prompts and AI response handling |
+| `database.py` | Local SQLite users, snippets, and history |
+
+## Current limitations
+
+- This is an AI-assisted workflow; it is not a deterministic static analyzer or a replacement for tests and security review.
+- The current local authentication uses unsalted SHA-256 password hashes and is **not suitable for a public or production deployment**. Do not reuse a real password.
+- Generated code is not automatically proven safe or correct. Review and test all output.
+- No automated test suite or CI configuration is currently included.
+
+## Author
+
+Haswith Perumalla
